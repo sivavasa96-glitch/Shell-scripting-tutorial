@@ -20,3 +20,10 @@ if [ "$USERID" -ne 0]; then
     exit 1
 fi
 dnf install -y git wget curl unzip tar zip vim
+
+if [ $? -eq 0 ]; then
+    echo "All packages installed successfully."
+else
+    echo "Failed to install some packages. Please check the error messages above."
+    exit 1
+fi
