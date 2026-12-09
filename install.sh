@@ -10,7 +10,7 @@ apt install tar -y
 apt install zip -y
 apt install vim -y
 apt update -y
-apt list --upgradable
+
 
 USERID=$(id -u)
 echo "User ID: $USERID"
