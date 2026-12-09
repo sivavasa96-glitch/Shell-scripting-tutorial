@@ -1,2 +1,5 @@
 #!/bin/bash
-dnf install -y git
+dnf install  git -y
+
+USERID=$(id -u)
+echo "User ID: $USERID"
