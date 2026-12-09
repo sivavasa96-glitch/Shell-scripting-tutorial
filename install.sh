@@ -15,7 +15,7 @@ apt list --upgradable
 USERID=$(id -u)
 echo "User ID: $USERID"
 
-if [ "$USERID" -ne 0 ]; then
+if [ "$USERID" -ne ]; then
     echo "This script must be run as root. Please run with sudo or as root user."
     exit 1
 fi
