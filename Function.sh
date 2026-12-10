@@ -30,6 +30,13 @@ if [ $USERID -ne 0]; then
 fi
 dnf install -y git wget curl unzip tar zip vim
 
+dnf install nginx
+if [ $? -ne 0 ]; then
+    echo "Failed to install some packages. Please check the error messages above."
+    exit 1
+fi
+Validate $? "installing nginx -y"
+
 VALIDATE $? "listing git"
 
 if [ $? -ne 0 ]; then
