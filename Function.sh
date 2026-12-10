@@ -16,15 +16,15 @@ USERID=$(id -u)
 echo "User ID: $USERID"
 
 VALIDATE (){
-    if [ $1 -ne 0 ]; then
+    if [ $2 -ne 0 ]; then
         echo " $2 command is failed "
-        exit1
+        exit 1
     else
         echo "$2 cammand is success"
     fi
 }
 
-if [ "$USERID" -ne 0]; then
+if [ $USERID -ne 0]; then
     echo "This script must be run as root. Please run with sudo or as root user."
     exit 1
 fi
