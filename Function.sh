@@ -16,7 +16,12 @@ USERID=$(id -u)
 echo "User ID: $USERID"
 
 VALIDATE (){
-    echo "exit status: $1"
+    if [ $1 -ne 0 ]; then
+        echo " $2 command is failed "
+        exit1
+    else
+        echo "$2 cammand is success"
+    fi
 }
 
 if [ "$USERID" -ne 0]; then
@@ -25,7 +30,7 @@ if [ "$USERID" -ne 0]; then
 fi
 dnf install -y git wget curl unzip tar zip vim
 
-VALIDATE $?
+VALIDATE $? "listing git"
 
 # if [ $? -eq 0 ]; then
 #     echo "All packages installed successfully."
