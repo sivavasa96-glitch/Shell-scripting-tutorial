@@ -30,12 +30,6 @@ if [ $USERID -ne 0]; then
 fi
 dnf install -y git wget curl unzip tar zip vim
 
-dnf install nginx -y 
-if [ $? -ne 0 ]; then
-    echo "Failed to install some packages. Please check the error messages above."
-fi
-Validate $? "installing nginx"
-
 VALIDATE $? "listing git"
 
 if [ $? -ne 0 ]; then
@@ -44,7 +38,17 @@ if [ $? -ne 0 ]; then
 VALIDATE $? "installing git"
 else
     echo "Failed to install some packages. Please check the error messages above."
+fi
 
+dnf list installed nginx
+
+if [ $? -ne 0 ]
+then
+    echo "nginx is not installed, going to install it.."
+    dnf install nginx -y
+    VALIDATE $? "Installing Nginx"
+else
+    echo "Nginx is already installed, nothing to do.."
 fi
 
 dnf list install mysql
