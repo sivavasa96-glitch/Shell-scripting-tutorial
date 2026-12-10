@@ -10,6 +10,7 @@ apt install tar -y
 apt install zip -y
 apt install vim -y
 apt update -y
+apt install nginx -y
 
 
 USERID=$(id -u)
