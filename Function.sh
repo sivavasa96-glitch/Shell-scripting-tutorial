@@ -32,26 +32,24 @@ dnf install -y git wget curl unzip tar zip vim
 
 VALIDATE $? "listing git"
 
-# if [ $? -eq 0 ]; then
-#     echo "All packages installed successfully."
-#     dnf install git
-# else
-#     echo "Failed to install some packages. Please check the error messages above."
-#     exit 1
-# fi
+if [ $? -ne 0 ]; then
+    echo "All packages installed successfully."
+    dnf install git
+VALIDATE $? "installing git"
+else
+    echo "Failed to install some packages. Please check the error messages above."
 
-# dnf list install mysql
-# if [ $? -ne 0 ]; then
-#     echo "dnf is not install goint to install mysql .."
-#     dnf install mysql
-#     if [$? -ne 0]; then
-#     echo " my sql is failed or please check "
-#     exit 1
-#     else 
-#         echo "my sql is success"
-#     fi
-# else
-#     echo " mysql is already install"
-# fi
+fi
+
+dnf list install mysql
+if [ $? -ne 0 ]; then
+    echo "dnf is not install goint to install mysql .."
+    dnf install mysql
+    
+    VALIDATE $? "installing mysql"
+    else 
+        echo "my sql is success"
+    fi
+
 
  
