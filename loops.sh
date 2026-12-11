@@ -1,51 +1,47 @@
+
+#!/bin/bash
+
 USERID=$(id -u)
+
 R="\e[31m"
 G="\e[32m"
 N="\e[0m"
 
-CHECK_ROOT(){
-    if [ $USERID -ne 0 ]
-    then
-        echo "Please run this script with root priveleges"
+# Function to check root privileges
+CHECK_ROOT() {
+    if [ "$USERID" -ne 0 ]; then
+        echo "Please run this script with root privileges"
         exit 1
     fi
 }
 
-VALIDATE(){
-    if [ $1 -ne 0 ]
-    then
-        echo -e "$2 is...$R FAILED $N"
+# Function to validate command execution
+VALIDATE() {
+    if [ "$1" -ne 0 ]; then
+        echo -e "$2 is... $R FAILED $N"
         exit 1
     else
         echo -e "$2 is... $G SUCCESS $N"
     fi
 }
 
+# Check root user
 CHECK_ROOT
 
-# sh 15-loops.sh git mysql postfix nginx
-for package in $@ # $@ refers to all arguments passed to it
+# Loop through all packages passed as arguments
+# Example: sudo bash 15-loops.sh git mysql postfix nginx
+
+for package in "$@"   # $@ refers to all arguments passed to it
 do
-    dnf list installed $package
-    if [ $? -ne 0 ]
-    then
+    dnf list installed "$package" &>/dev/null
+
+    if [ $? -ne 0 ]; then
         echo "$package is not installed, going to install it.."
-        dnf install $package -y
+
+        dnf install "$package" -y
+
         VALIDATE $? "Installing $package"
     else
         echo "$package is already installed..nothing to do"
-    fi
-done
-
-for package in $@ # $@ refers to all arguments passed to it
-do
-    dnf list installed git
-    if [ $? -ne 0 ]
-    then
-        echo "git is not installed, going to install it.."
-        dnf install git -y
-        VALIDATE $? "Installing git"
-    else
-        echo "git is already installed..nothing to do"
     fi
 done
