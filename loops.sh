@@ -36,3 +36,16 @@ do
         echo "$package is already installed..nothing to do"
     fi
 done
+
+for package in $@ # $@ refers to all arguments passed to it
+do
+    dnf list installed git
+    if [ $? -ne 0 ]
+    then
+        echo "git is not installed, going to install it.."
+        dnf install git -y
+        VALIDATE $? "Installing git"
+    else
+        echo "git is already installed..nothing to do"
+    fi
+done
